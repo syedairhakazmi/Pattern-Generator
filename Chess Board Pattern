@@ -1,0 +1,115 @@
+// ============================================================================
+// Name        : Chess Board Pattern
+// Author      : Irha Azhar Kazmi
+// Version     :
+// Copyright   : Your copyright notice
+// Description : Hello World in C, Ansi-style
+// ============================================================================
+
+#include <iostream>
+using namespace std;
+
+// Function to print characters according to the design
+void printCharacter (int startValue, int lastValue, int product, char character, char design) {
+    if (product == 0)
+        return;    
+    else {
+        if (product == 1 || product == (startValue * startValue)-2) {
+            cout << character;
+            printCharacter (startValue, lastValue-1, product-1, character, design); 
+        }
+        else {
+            if (design == 'w') {
+                  cout << character;
+                  if (lastValue == 0) {
+                      design = 'b';   
+                      lastValue = startValue;
+                  }       
+                  printCharacter (startValue, lastValue-1, product-1, character, design);              
+            } else {
+                  cout << " ";
+                  if (lastValue == 1) {
+                      design = 'w';    
+                      lastValue = startValue;
+                  }         
+                  printCharacter (startValue, lastValue-1, product-1, character, design);
+            }
+        }
+    }
+}
+
+// Function to print lines among the rows
+void printLine (int lastValue, char character) {
+    if (lastValue == 0)
+        return;
+    else {
+        cout << character;
+        printLine (lastValue-1, character);    
+    }
+}
+
+// Function to print the rows according to user entered number
+void Rows (int rows, int startValue, int lastValue, char character, char design) {
+    if (rows == 0)
+          return;
+    else {
+          int product = lastValue * lastValue;   
+          if (startValue == lastValue) {
+                printLine (product-2, character);
+                cout << endl;   
+          } 
+          else {      
+                printCharacter (lastValue, lastValue, product - 2, character, design);
+                cout << endl;
+          }
+          Rows (rows - 1, startValue - 1 , lastValue, character, design);
+    }
+}
+
+// Function to print the pattern
+void pattern (int startValue, int& lastValue, char character, char design) {
+    if (startValue == 0)
+        return;
+    else {
+        Rows (lastValue-1, lastValue, lastValue, character, design);
+    }
+    
+    if (design == 'w')
+        pattern (startValue-1, lastValue, character, 'b');
+    else 
+        pattern (startValue-1, lastValue, character, 'w');   
+}
+
+int main() {
+    int number = 0;
+    char design, character;
+    // Input number to print its pattern
+    cout << endl << "Enter a number: ";
+    cin >> number;
+    // Input character
+    cout << "Choose a character to print the area with: ";
+    cin >> character;
+    // Input design
+    cout << "Enter a design to print the pattern: ";
+    cin >> design;
+    
+    // Input validation
+    if (number < 6 || number % 2 == 1) {
+        cout << "Enter an even number greater than or equal to 6: ";
+        cin >> number;
+    }
+
+    if (!(design == 'w' || design == 'b')) {
+        cout << "Press 'w' to start from white or 'b' to start from black: ";
+        cin >> design;
+    }
+    // Function to print the pattern
+    cout << endl;
+    pattern (number, number, character, design);
+        
+    int product = number*number;
+    printLine (product-2, character);
+    cout << endl << endl; 
+    
+    return 0;
+}

@@ -1,0 +1,79 @@
+// ============================================================================
+// Name        : Custom Matrix Printing Pattern
+// Author      : Irha Azhar Kazmi
+// Version     :
+// Copyright   : Your copyright notice
+// Description : Hello World in C, Ansi-style
+// ============================================================================
+
+#include <iostream>
+#include <iomanip> 
+using namespace std;
+
+int main () {
+    int sizeOfRows, sizeOfCols;
+
+    // Input size of rows and columns
+    cout << "Enter the number of rows: ";
+    cin >> sizeOfRows;
+    cout << "Enter the number of columns: ";
+    cin >> sizeOfCols;
+
+    int a[sizeOfRows][sizeOfCols];
+
+    // Input the values of the array
+    cout << "Enter the values of the matrix:" << endl
+         << "(Remember the enteries are row-wise)" << endl;
+    for (int i = 0; i < sizeOfRows; i++) {
+        for (int j = 0; j < sizeOfCols; j++) {
+            cin >> a[i][j];
+        }
+    }
+
+    // Display the matrix
+    cout << endl << "The matrix you entered is: " << endl;
+    for (int i = 0; i < sizeOfRows; i++) {
+        for (int j = 0; j < sizeOfCols; j++) {
+            cout << setw(4) << a[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    // Print the pattern according to instructions
+    cout << endl << "For the above matrix, the output is: " << endl;
+
+    int startRow = 0, endRow = sizeOfRows - 1;
+    int startCol = 0, endCol = sizeOfCols - 1;
+
+    while (startRow <= endRow && startCol <= endCol) {
+        // Print top row
+        for (int j = startCol; j <= endCol; j++) {
+            cout << a[startRow][j] << " --> ";
+        }
+        startRow++;
+
+        // Print right column
+        for (int i = startRow; i <= endRow; i++) {
+            cout << a[i][endCol] << " --> ";
+        }
+        endCol--;
+
+        // Print bottom row
+        if (startRow <= endRow) {
+            for (int j = endCol; j >= startCol; j--) {
+                cout << a[endRow][j] << " --> ";
+            }
+            endRow--;
+        }
+
+        // Print left column
+        if (startCol <= endCol) {
+            for (int i = endRow; i >= startRow; i--) {
+                cout << a[i][startCol] << " --> ";
+            }
+            startCol++;
+        }
+    }
+
+    return 0;
+}

@@ -1,0 +1,60 @@
+// ============================================================================
+// Name        : Diamond Pattern
+// Author      : Irha Azhar Kazmi
+// Version     :
+// Copyright   : Your copyright notice
+// Description : Hello World in C, Ansi-style
+// ============================================================================
+
+#include <iostream>
+using namespace std;
+  
+int main () {
+    int numberOfRows;
+    
+    // Input from user
+    cout << endl << "Enter the number of rows for the diamond pattern: ";
+    cin >> numberOfRows;
+    
+    // Input Validation
+    while (numberOfRows < 1) {
+        cout << endl << "Invalid number entered. Please enter a positive number: ";
+        cin >> numberOfRows;
+    }
+    
+    cout << endl;
+    
+    // Print the upper part of the diamond
+    for (int row = 0; row < numberOfRows; row++) {
+        // Print leading spaces
+        for (int space = row; space < numberOfRows - 1; space++) {
+            cout << " ";
+        }
+        
+        // Print the first star
+        cout << "*";
+        
+        // Print spaces between stars
+        if (row > 0) {
+            for (int space = 0; space < 2 * row - 1; space++) {
+                cout << " ";
+            }
+            // Print the second star
+            cout << "*";
+        }
+        
+        // Move to the next line
+        cout << endl;
+        
+        // Print the bottom part of the diamond
+        if (row == numberOfRows - 2) {
+            for (int i = numberOfRows; i > 0; i--) {
+                cout << "* ";
+            }
+            break;
+        }
+    }   
+    cout << endl << endl;
+    
+    return 0;
+}

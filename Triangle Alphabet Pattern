@@ -1,0 +1,40 @@
+// ============================================================================
+// Name        : Triangle Alphabet Pattern
+// Author      : Irha Azhar Kazmi
+// Version     :
+// Copyright   : Your copyright notice
+// Description : Hello World in C, Ansi-style
+// ============================================================================
+
+#include <iostream>
+using namespace std;
+  
+int main () {
+    int numberOfRows;
+    char currentChar;
+    
+    // Input from user
+    cout << endl << "Enter the number of rows: ";
+    cin >> numberOfRows;
+    
+    // Input Validation
+    while (numberOfRows < 1) {
+        cout << endl << "Invalid number entered. Please enter a positive number: ";
+        cin >> numberOfRows;
+    }
+    
+    cout << endl;
+
+    // Print the Pattern
+    for (int row = 0; row < numberOfRows; row++) {
+        currentChar = 'A';  // Start with character 'A' for each row
+        for (int col = 0; col <= row; col++) {
+            cout << currentChar; 
+            currentChar++;
+        }
+        cout << endl;
+    }
+    cout << endl;
+    
+    return 0;
+}

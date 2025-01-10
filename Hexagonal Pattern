@@ -1,0 +1,151 @@
+// ============================================================================
+// Name        : Hexagonal pattern
+// Author      : Irha Azhar Kazmi
+// Version     :
+// Copyright   : Your copyright notice
+// Description : Hello World in C, Ansi-style
+// ============================================================================
+
+#include <iostream>
+using namespace std;
+
+int main () {
+    for(int i = 0; i < 9; i++) {
+        // Code for upper left half
+        for(int j = 0; j < 36 ; j++) {
+            if(i == 0 && j == 35) {
+              cout << "/1"; 
+            }
+            else if(i == 2 && j == 25) {
+              cout << "/2";
+            }
+            else if(i == 4 && j == 17) {
+              cout << "/3";
+            }
+            else if(i == 6 && j == 11) {
+              cout << "/4";
+            }
+            else if(i == 8 && j == 4) {
+              cout << "/5";
+            }
+            else {
+              if((i == 1 || i == 3 || i == 5 || i == 7) && (j == 35)) {
+              cout << "  ";
+              
+              }
+              else {
+              cout << " ";
+              }
+           }
+        }
+        // Upper right half
+        for(int k = 0; k < 36; k++) {
+          if(i == 0 && k == 0) {
+            cout << "\\";
+          }
+          else if(i == 2 && k == 9) {
+            cout << "2\\";
+          }
+          else if(i == 4 && k == 17) {
+            cout << "3\\";
+          }
+          else if(i == 6 && k == 24) {
+            cout << "4\\";
+          }
+          else if(i == 8 && k == 31) {
+            cout << "5\\";
+          }
+          else {  
+            cout << " ";
+           }
+        }
+        cout << endl;
+    }
+    
+    cout << endl;
+    
+    // Centre portion
+    for(int i = 0; i < 9; i++) {
+            if(i == 0 || i == 8) {
+              cout << "|+   ";
+              for(int k = 0; k < 65; k++) {
+                  cout << "^";
+                }
+              cout << "   +|" << endl << endl;
+            }
+            else if(i == 1 || i == 4) {
+              cout << "|+  <";
+              for(int j = 0; j < 65; j++) {
+                if((j > 4 && j < 24) || (j > 38 && j < 61)) {
+                  cout << "+";
+                }
+                else {
+                  if(i == 4 && j == 31) {
+                      cout << "0";
+                  }
+                  else {
+                  cout << " ";
+                  }
+                }
+              }
+               cout << ">  +|" << endl << endl;
+            }
+            else if(i == 2 || i == 3 || i == 5 || i == 6 || i == 7) {
+               cout << "|+  <";
+               for(int j = 0; j < 65; j++) {
+                 if(j == 5 || j == 23 || j == 39 || j == 60 ) {
+                  cout << "+";
+                 }
+                 else {
+                  cout << " ";
+                  }
+               }
+               cout << ">  +|" << endl << endl;
+            }
+            
+            }
+    
+    cout << endl;
+    for(int i = 0; i < 9; i++) {
+      // Lower left and right half
+      for(int k = 0; k < 73; k++) {
+          if(i == 0 && k == 4) {
+            cout << "\\5";
+          }
+          else if(i == 0 && k == 68) {
+            cout << "5/";
+          }
+          else if(i == 2 && k == 11) {
+            cout << "\\4";
+          }
+          else if(i == 2 && k == 60) {
+            cout << "4/";
+          }
+          else if(i == 4 && k == 18) {
+            cout << "\\3";
+          }
+          else if(i == 4 && k == 54) {
+            cout << "3/";
+          }
+          else if(i == 6 && k == 26) {
+            cout << "\\2";
+          }
+          else if(i == 6 && k == 45) {
+            cout << "2/";
+          }
+          else if(i == 8 && k == 35) {
+            cout << "\\";
+          }
+          else if(i == 8 && k == 36) {
+            cout << "1/";
+          }
+          else {  
+            cout << " ";
+           }
+        }
+        cout << endl;
+  
+    }
+    
+  return 0;
+}
